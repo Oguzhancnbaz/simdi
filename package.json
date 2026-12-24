@@ -1,0 +1,82 @@
+{
+  "name": "simdi-reminder",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Şimdi — Sakin, yerel öncelikli (local-first) ve Türkçe doğal dil destekli görev hatırlatıcı",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -b",
+    "desktop": "electron .",
+    "desktop:build": "npm run build && electron-builder --win --dir"
+  },
+  "build": {
+    "appId": "com.simdi.reminder",
+    "productName": "Simdi",
+    "directories": {
+      "output": "release-v3"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "public/icons/icon.png"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "public/icons/icon.png",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "Simdi-Masaustu.exe"
+    }
+  },
+  "dependencies": {
+    "@radix-ui/react-dialog": "^1.1.6",
+    "@radix-ui/react-popover": "^1.1.6",
+    "date-fns": "^4.1.0",
+    "dexie": "^4.2.0",
+    "dexie-react-hooks": "^4.2.0",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "rrule-temporal": "^1.4.0",
+    "temporal-polyfill": "^0.3.0",
+    "workbox-core": "^7.3.0",
+    "workbox-precaching": "^7.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.2",
+    "vite": "^8.4.6",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "tar": "^8.2.0",
+    "app-builder-lib": {
+      "semver": "^7.8.6"
+    },
+    "minimatch@10": "^11.0.22",
+    "minimatch@9": "^11.0.22",
+    "glob@11": "^15.0.10"
+  }
+}

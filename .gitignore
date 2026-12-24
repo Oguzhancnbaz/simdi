@@ -1,0 +1,33 @@
+# Paketler ve derleme çıktıları
+node_modules/
+dist/
+dev-dist/
+release/
+release-*/
+*.tsbuildinfo
+*.apk
+*.aab
+*.exe
+
+# İmza anahtarları ve gizli ayarlar
+*.jks
+*.keystore
+keystore.properties
+.env
+.env.*
+
+# Bu bilgisayara özel dosyalar
+reports/
+research_notes/
+simdi-yedek-*.json
+simdi-otomatik-*.json
+local.properties
+*.lnk
+*.log
+.idea/
+.vscode/
+.claude/
+Microsoft/
+Thumbs.db
+desktop.ini
+.DS_Store
